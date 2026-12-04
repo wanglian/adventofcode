@@ -1,4 +1,4 @@
-https://adventofcode.com/2025
+https://adventofcode.com/2026
 
 to generate skeleton
 ```
