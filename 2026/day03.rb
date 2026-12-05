@@ -13,17 +13,13 @@ def square?(m, n, l, data)
 end
 
 def p1(data)
-  count = 0
-  data.each_with_index do |row, m|
-    row.each_with_index do |v, n|
-      l = n + 1
-      while l < row.length
-        count += 1 if square?(m, n, l, data)
-        l += 1
+  data.each_with_index.inject(0) do |c1, (row, m)|
+    c1 + row.each_with_index.inject(0) do |c2, (v, n)|
+      c2 + ((n+1)..(row.length-1)).inject(0) do |c3, l|
+        square?(m, n, l, data) ? (c3 + 1) : c3
       end
     end
   end
-  count
 end
 
 def square2?(m, n, lm, ln, data)
@@ -39,21 +35,15 @@ def square2?(m, n, lm, ln, data)
 end
 
 def p2(data)
-  count = 0
-  data.each_with_index do |row, m|
-    row.each_with_index do |v, n|
-      lm = m
-      while lm < data.length
-        ln = n + 1
-        while ln < row.length
-          count += 1 if square2?(m, n, lm, ln, data)
-          ln += 1
+  data.each_with_index.inject(0) do |c1, (row, m)|
+    c1 + row.each_with_index.inject(0) do |c2, (v, n)|
+      c2 + (m..(data.length-1)).inject(0) do |c3, lm|
+        c3 + ((n+1)..(row.length-1)).inject(0) do |c4, ln|
+          square2?(m, n, lm, ln, data) ? (c4 + 1) : c4
         end
-        lm += 1
       end
     end
   end
-  count
 end
 
 p "Problem 1:"
